@@ -2,7 +2,6 @@
 import { notFound } from 'next/navigation';
 import type { Product } from '@/types/products';
 
-// Helper: returns the first non-empty string
 function firstNonEmpty(...candidates: Array<string | undefined | null>) {
   for (const c of candidates) {
     if (typeof c === 'string' && c.trim() !== '') return c;
@@ -17,11 +16,11 @@ export default async function ProductDetail({
 }: {
   params: AwaitedParams;
 }) {
-  const awaited = await params;             // supports both Promise and plain object in tests
+  const awaited = await params;            
   const { id } = awaited;
 
   if (!id || isNaN(Number(id))) {
-    notFound();                             // Next throws; we'll mock that behavior in tests
+    notFound();                             
   }
 
   const res = await fetch(`https://dummyjson.com/products/${id}`, {
@@ -43,7 +42,6 @@ export default async function ProductDetail({
 
   const product: Product = await res.json();
 
-  // Ensure src is never empty string
   const img =
     firstNonEmpty(product.thumbnail, product.images?.[0]) ??
     'https://via.placeholder.com/500x320?text=Product';
